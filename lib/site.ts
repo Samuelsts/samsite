@@ -29,8 +29,9 @@ export function whatsappUrl(message: string = DEFAULT_WHATSAPP_MESSAGE) {
 export const NAV_LINKS = [
   { label: "Serviços", href: "/#servicos" },
   { label: "Projetos", href: "/#projetos" },
+  { label: "Tutoriais", href: "/tutoriais" },
   { label: "Sobre", href: "/#sobre" },
-  { label: "Contato", href: "/#contato" },
+  { label: "Contato", href: "/contato" },
 ];
 
 export const LEGAL_LINKS = [

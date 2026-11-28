@@ -4,6 +4,8 @@ import Link from "next/link";
 import { Footer } from "@/components/layout/Footer";
 import { Container } from "@/components/ui/Container";
 
+import { LegalPage } from "@/components/layout/LegalPage";
+
 export const metadata: Metadata = {
   title: "Política de Privacidade | SAM Soluções Digitais",
   description:
@@ -60,44 +62,10 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <>
-      <main className="bg-surface-alt py-16 text-text-primary sm:py-20">
-        <Container className="max-w-4xl">
-          <Link
-            href="/"
-            className="text-sm font-semibold text-brand-blue transition-colors hover:text-brand-blue-light"
-          >
-            Voltar para o site
-          </Link>
-
-          <article className="mt-8 rounded-[--radius-card] border border-border bg-surface p-6 shadow-card sm:p-10">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-text-muted">
-              SAM Soluções Digitais
-            </p>
-
-            <h1 className="mt-4 font-heading text-3xl font-bold tracking-normal text-text-primary sm:text-4xl">
-              Política de Privacidade
-            </h1>
-
-            <p className="mt-5 text-sm text-text-secondary">
-              Última atualização: 20 de outubro de 2026
-            </p>
-
-            <div className="mt-8 space-y-8 text-base leading-relaxed text-text-secondary">
-              {sections.map((section) => (
-                <section key={section.title}>
-                  <h2 className="font-heading text-xl font-semibold text-text-primary">
-                    {section.title}
-                  </h2>
-                  <p className="mt-3">{section.body}</p>
-                </section>
-              ))}
-            </div>
-          </article>
-        </Container>
-      </main>
-
-      <Footer />
-    </>
+    <LegalPage
+      title="Política de Privacidade"
+      updated="20 de outubro de 2026"
+      sections={sections}
+    />
   );
 }
