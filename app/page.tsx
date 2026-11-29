@@ -5,7 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Services } from "@/components/sections/Services";
-import { Projects } from "@/components/sections/Projects";
+import { ProjectsPreview } from "@/components/sections/ProjectsPreview";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 
@@ -22,7 +22,7 @@ export default function Home() {
         <Hero />
         <HowItWorks />
         <Services />
-        <Projects />
+        <ProjectsPreview />
         <About />
         <Contact />
       </main>
