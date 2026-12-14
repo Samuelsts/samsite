@@ -10,7 +10,8 @@
    Regra: componentes nunca usam cor direta (bg-white, text-slate-950, #hex).
    Só os tokens semânticos abaixo, via utilitárias (bg-surface, text-text-primary…).
 */
-:root {
+:root,
+[data-surface="light"] {
   color-scheme: light;
 
   --surface: #ffffff;
@@ -79,7 +80,7 @@
   --color-brand-blue: #2563eb;
   --color-brand-blue-light: #60a5fa;
   --color-brand-graphite: #1e1e1e;
-  --color-brand-emerald: #10b981; /* só como indicador, nunca texto sobre branco */
+  --color-brand-rose: #e11d48; /* só como indicador, nunca texto sobre branco */
 
   /* Border radius */
   --radius-card: 1rem; /* 16px */
@@ -92,7 +93,7 @@
   --shadow-card-hover:
     0 10px 25px -5px rgb(37 99 235 / 0.08), 0 4px 6px -2px rgb(37 99 235 / 0.04);
   --shadow-btn-primary: 0 4px 14px 0 rgb(37 99 235 / 0.25);
-  --shadow-btn-whatsapp: 0 4px 14px 0 rgb(16 185 129 / 0.25);
+  --shadow-btn-whatsapp: 0 4px 14px 0 rgb(225 29 72 / 25%);
 }
 
 /* ─── Reset e base ─── */
@@ -361,4 +362,50 @@ body {
 /* Sem animação (movimento reduzido), a primeira palavra fica visível */
 .sam-word:first-child {
   opacity: 1;
+}
+
+/* ─── Entrada do hero ───
+   Só transform/opacity (nada de blur). `backwards` = o elemento já fica no estado
+   inicial durante o atraso e volta ao normal ao terminar, então com "reduzir
+   movimento" (duração 0,01ms) o texto simplesmente aparece pronto.
+   --d = atraso de cada elemento (definido no Hero.tsx). */
+@keyframes sam-line-in {
+  from {
+    transform: translateY(105%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes sam-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Linha do título com "máscara": o texto sobe de dentro de uma janela.
+   O padding/margin extra evita cortar acentos e as letras com cauda (g, ç, p). */
+.sam-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.1em 0 0.16em;
+  margin: -0.1em 0 -0.16em;
+}
+
+.sam-line-in {
+  animation: sam-line-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--d, 0s);
+}
+
+.sam-rise {
+  animation: sam-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--d, 0s);
 }

@@ -31,12 +31,14 @@ export function ProjectPage({ project }: { project: Project }) {
         ]}
       >
         <ul className="mt-6 flex flex-wrap gap-2 text-sm text-text-secondary">
-          <li className="rounded-full border border-border-strong px-3 py-1">
-            {project.origin}
-          </li>
-          <li className="rounded-full border border-border-strong px-3 py-1">
-            {project.status}
-          </li>
+          {[project.origin, project.status].filter(Boolean).map((label) => (
+            <li
+              key={label}
+              className="rounded-full border border-border-strong px-3 py-1"
+            >
+              {label}
+            </li>
+          ))}
         </ul>
       </PageHeader>
 
@@ -64,6 +66,7 @@ export function ProjectPage({ project }: { project: Project }) {
             </section>
           ))}
 
+          {project.features.length > 0 && (
           <section>
             <h2 className={h2Class}>O que ele faz</h2>
             <ul className="mt-4 space-y-3 text-base text-text-secondary">
@@ -78,7 +81,9 @@ export function ProjectPage({ project }: { project: Project }) {
               ))}
             </ul>
           </section>
+          )}
 
+          {project.tech.length > 0 && (
           <section>
             <h2 className={h2Class}>Tecnologias</h2>
             <ul className="mt-4 flex flex-wrap gap-2">
@@ -89,6 +94,7 @@ export function ProjectPage({ project }: { project: Project }) {
               ))}
             </ul>
           </section>
+          )}
 
           {project.links && project.links.length > 0 && (
             <section>

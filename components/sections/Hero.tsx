@@ -8,7 +8,7 @@ import { whatsappUrl } from "@/lib/site";
    Só palavras FEMININAS: a frase tem "uma ___ pode fazer por você".
    4 palavras x 3s = ciclo de 12s (igual ao keyframe). Se mudar a quantidade,
    ajustar as porcentagens do keyframe e o animation-duration em .sam-word. */
-const WORDS = ["ferramenta", "automação", "aplicação", "solução"];
+const WORDS = ["ferramenta", "automação", "tecnologia", "solução"];
 const WORD_STEP = 3; // segundos que cada palavra ocupa no ciclo
 const WORD_FADE = 0.36; // 3% de 12s: faz a 1ª palavra já nascer visível
 
@@ -46,6 +46,9 @@ function orbitDelay(duration: number, start: number, reverse: boolean) {
   return `${(-progress * duration).toFixed(2)}s`;
 }
 
+// Define o atraso (--d) de cada elemento da entrada do hero.
+const delay = (seconds: string) => ({ "--d": seconds }) as React.CSSProperties;
+
 /**
  * Hero (sempre escuro: data-surface="inverse").
  * - Título/subtítulo SEM animação de entrada (LCP). A palavra destaque troca por
@@ -58,37 +61,36 @@ export function Hero() {
       id="inicio"
       aria-label="Apresentação"
       data-surface="inverse"
-      className="relative flex min-h-[calc(100dvh-4rem)] items-center overflow-hidden"
+      className="relative flex min-h-[calc(100dvh-4rem)] items-center justify-center overflow-hidden"
     >
       {/* Brilho azul superior esquerdo */}
       <div
         aria-hidden="true"
-        className="sam-glow-primary pointer-events-none absolute -left-64 -top-64 h-[46rem] w-[46rem] rounded-full bg-[radial-gradient(closest-side,rgb(37_99_235/0.5),transparent)]"
+        className="sam-glow-primary sam-animate-fade-in pointer-events-none absolute -left-64 -top-64 h-[46rem] w-[46rem] rounded-full max-md:left-1/2 max-md:top-1/2 max-md:h-[34rem] max-md:w-[34rem] max-md:-translate-x-1/2 max-md:-translate-y-1/2 bg-[radial-gradient(closest-side,rgb(37_99_235/0.5),transparent)]"
       />
 
       {/* Brilho azul-claro inferior direito */}
       <div
         aria-hidden="true"
-        className="sam-glow-secondary pointer-events-none absolute -bottom-72 -right-48 h-[48rem] w-[48rem] rounded-full bg-[radial-gradient(closest-side,rgb(96_165_250/0.3),transparent)]"
+        className="sam-glow-secondary sam-animate-fade-in sam-delay-200 pointer-events-none absolute -bottom-72 -right-48 h-[48rem] w-[48rem] rounded-full max-md:hidden bg-[radial-gradient(closest-side,rgb(96_165_250/0.3),transparent)]"
       />
 
       {/* Órbitas */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 aspect-square h-[92%] -translate-x-1/2 -translate-y-1/2 md:h-[170%]"
+        className="sam-animate-fade-in sam-delay-300 pointer-events-none absolute left-1/2 top-1/2 aspect-square h-[92%] -translate-x-1/2 -translate-y-1/2 md:h-[170%]"
       >
         <svg viewBox="0 0 1000 1000" fill="none" className="h-full w-full">
           <circle cx="500" cy="500" r="260" className="stroke-border" />
           <circle cx="500" cy="500" r="380" className="stroke-border" />
           <circle cx="500" cy="500" r="490" className="stroke-border" />
 
-          {/* Pontos fixos, sobre os círculos (só celular; em md+ os pontos giram).
-              Posições escolhidas para ficarem dentro da tela estreita. */}
+          {/* Pontos fixos (só celular; em md+ os pontos giram): 4, simétricos em torno do centro */}
           <g className="md:hidden">
-            <circle cx="275" cy="370" r="5" className="fill-accent-text" />
-            <circle cx="725" cy="630" r="5" className="fill-accent-text" />
-            <circle cx="310" cy="171" r="5" className="fill-accent-text" />
-            <circle cx="690" cy="829" r="5" className="fill-accent-text" />
+            <circle cx="769" cy="231" r="5" className="fill-accent-text" />
+            <circle cx="769" cy="769" r="5" className="fill-accent-text" />
+            <circle cx="231" cy="769" r="5" className="fill-accent-text" />
+            <circle cx="231" cy="231" r="5" className="fill-accent-text" />
           </g>
         </svg>
 
@@ -129,39 +131,52 @@ export function Hero() {
       <Container className="relative z-10 py-24 md:py-32">
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
           <h1 className="font-heading text-4xl font-semibold leading-[1.08] tracking-tight text-text-primary md:text-6xl lg:text-7xl">
-            <span className="block text-balance">
-              Pare de repetir o que uma
+            <span className="sam-line" style={delay("0.05s")}>
+              <span className="sam-line-in block text-balance">
+                Pare de repetir o que uma
+              </span>
             </span>{" "}
             {/* Palavras empilhadas na MESMA célula: a troca não desloca o layout */}
-            <span
-              aria-hidden="true"
-              className="grid justify-items-center text-accent-text"
-            >
-              {WORDS.map((word, index) => (
-                <span
-                  key={word}
-                  className="sam-word col-start-1 row-start-1"
-                  style={{
-                    animationDelay: `${(index * WORD_STEP - WORD_FADE).toFixed(2)}s`,
-                  }}
-                >
-                  {word}
-                </span>
-              ))}
+            <span className="sam-line" style={delay("0.17s")}>
+              <span
+                aria-hidden="true"
+                className="sam-line-in grid justify-items-center text-accent-text"
+              >
+                {WORDS.map((word, index) => (
+                  <span
+                    key={word}
+                    className="sam-word col-start-1 row-start-1"
+                    style={{
+                      animationDelay: `${(index * WORD_STEP - WORD_FADE).toFixed(2)}s`,
+                    }}
+                  >
+                    {word}
+                  </span>
+                ))}
+              </span>
             </span>
             {/* Leitores de tela e buscadores leem a frase completa */}
             <span className="sr-only">{WORDS[0]}</span>{" "}
-            <span className="block text-balance">pode fazer por você.</span>
+            <span className="sam-line" style={delay("0.29s")}>
+              <span className="sam-line-in block text-balance">
+                pode fazer por você.
+              </span>
+            </span>
           </h1>
 
-          <p className="mt-8 max-w-2xl text-base leading-relaxed text-text-secondary md:text-xl">
-            Eu mapeio tarefas repetitivas e crio ferramentas sob medida, de
-            planilhas inteligentes a pequenos sistemas, para pequenas empresas e
-            profissionais.
+          <p
+            style={delay("0.42s")}
+            className="sam-rise mt-8 max-w-2xl text-base leading-relaxed text-text-secondary md:text-xl"
+          >
+            Menos trabalho manual, menos gastos com softwares e mais
+            produtividade para seu negócio.
           </p>
 
-          <div className="sam-animate-fade-up sam-delay-300 mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <ButtonLink href={whatsappUrl()} variant="inverse" pill>
+          <div
+            style={delay("0.58s")}
+            className="sam-rise mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
+          >
+            <ButtonLink href={whatsappUrl()} variant="whatsapp" pill>
               <MessageCircle size={16} />
               Falar no WhatsApp
             </ButtonLink>

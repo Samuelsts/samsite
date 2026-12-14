@@ -1,0 +1,242 @@
+/* ═══ "Como eu trabalho": animações (CSS puro) ═══
+   Padrão (sem suporte OU com "reduzir movimento"): tudo visível, completo e parado.
+   Com suporte:
+     - o filete de cada passo se desenha ao entrar na tela;
+     - o passo no centro da tela fica em destaque, os das bordas esmaecem;
+     - os ícones se desenham ao entrar (traço) e depois têm um movimento contínuo,
+       específico do contexto (varredura, fluxo, ajuste). */
+
+@keyframes sam-rule-draw {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes sam-step-focus {
+  0% {
+    opacity: 0.4;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.4;
+  }
+}
+
+/* O traço usa pathLength=1 (no SVG), então dasharray 1 = o comprimento inteiro */
+@keyframes sam-draw-in {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes sam-scan {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(44px);
+  }
+}
+
+@keyframes sam-hl {
+  0%,
+  30%,
+  100% {
+    stroke: currentColor;
+  }
+
+  8%,
+  20% {
+    stroke: var(--accent-text);
+  }
+}
+
+@keyframes sam-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sam-travel {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  88% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(38px);
+    opacity: 0;
+  }
+}
+
+@keyframes sam-knob-a {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  30% {
+    transform: translateX(22px);
+  }
+
+  60% {
+    transform: translateX(-8px);
+  }
+
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes sam-knob-b {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  30% {
+    transform: translateX(-20px);
+  }
+
+  60% {
+    transform: translateX(10px);
+  }
+
+  80% {
+    transform: translateX(-4px);
+  }
+}
+
+@keyframes sam-badge {
+  0%,
+  62% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  72%,
+  94% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+.sam-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.sam-spin,
+.sam-badge,
+.sam-scan,
+.sam-travel,
+.sam-knob-a,
+.sam-knob-b {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Movimentos contínuos de cada ícone */
+@media (prefers-reduced-motion: no-preference) {
+  .sam-scan {
+    animation: sam-scan 5s ease-in-out infinite;
+  }
+
+  .sam-hl {
+    animation: sam-hl 5s ease-in-out infinite;
+  }
+
+  .sam-spin {
+    animation: sam-spin 14s linear infinite;
+  }
+
+  .sam-travel {
+    animation: sam-travel 3.2s ease-in-out infinite;
+  }
+
+  .sam-knob-a {
+    animation: sam-knob-a 6s ease-in-out infinite;
+  }
+
+  .sam-knob-b {
+    animation: sam-knob-b 6s ease-in-out infinite;
+  }
+
+  .sam-badge {
+    animation: sam-badge 6s ease-in-out infinite;
+  }
+}
+
+/* Animações ligadas à rolagem */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sam-step {
+      position: relative;
+      border-top-color: transparent;
+    }
+
+    .sam-step::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--border-strong);
+      transform-origin: left;
+      animation: sam-rule-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    .sam-step__inner {
+      animation: sam-step-focus linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    /* Desenho do traço: só os elementos SEM movimento próprio de cor */
+    .sam-draw:not(.sam-hl) {
+      animation: sam-draw-in linear both;
+      animation-timeline: view();
+      animation-range: entry 15% entry 85%;
+    }
+  }
+}

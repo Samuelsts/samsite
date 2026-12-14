@@ -3,8 +3,7 @@ import type { Metadata } from "next";
 import { PageContent } from "@/components/layout/PageContent";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PageShell } from "@/components/layout/PageShell";
-import { ProjectCard } from "@/components/projects/ProjectCard";
-import { PROJECTS } from "@/lib/projects";
+import { ProjectsGrid } from "@/components/sections/ProjectsGrid";
 
 export const metadata: Metadata = {
   title: "Projetos",
@@ -24,11 +23,7 @@ export default function ProjetosPage() {
       />
 
       <PageContent wide>
-        <div className="grid gap-5 md:grid-cols-3">
-          {PROJECTS.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </div>
+        <ProjectsGrid />
       </PageContent>
     </PageShell>
   );

@@ -27,10 +27,10 @@ export function whatsappUrl(message: string = DEFAULT_WHATSAPP_MESSAGE) {
  * Ao criar cada página, trocar o href (ex.: "/#servicos" -> "/servicos").
  */
 export const NAV_LINKS = [
-  { label: "Serviços", href: "/#servicos" },
+  { label: "Serviços", href: "/servicos" },
   { label: "Projetos", href: "/projetos" },
   { label: "Tutoriais", href: "/tutoriais" },
-  { label: "Sobre", href: "/#sobre" },
+  { label: "Sobre", href: "/sobre" },
   { label: "Contato", href: "/contato" },
 ];
 

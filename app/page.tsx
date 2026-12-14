@@ -3,10 +3,11 @@ import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
-import { HowItWorks } from "@/components/sections/HowItWorks";
-import { Services } from "@/components/sections/Services";
+import { ToolsMarquee } from "@/components/sections/ToolsMarquee";
+import { HomeStory } from "@/components/sections/HomeStory";
+import { HomeAbout } from "@/components/sections/HomeAbout";
+import { HowIWork } from "@/components/sections/HowIWork";
 import { ProjectsPreview } from "@/components/sections/ProjectsPreview";
-import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 
 export const metadata: Metadata = {
@@ -20,10 +21,11 @@ export default function Home() {
 
       <main>
         <Hero />
-        <HowItWorks />
-        <Services />
+        <ToolsMarquee />
+        <HomeStory />
+        <HomeAbout />
+        <HowIWork />
         <ProjectsPreview />
-        <About />
         <Contact />
       </main>
 

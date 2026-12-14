@@ -7,6 +7,20 @@
  *  - as imagens em /public/projects usam dados fictícios (e não reais)?
  *  - o repositório do Auto Value no GitHub é público? (senão, apague o link)
  */
+/*
+ * ───── TAMANHO IDEAL DAS IMAGENS DOS PROJETOS (pasta public/projects) ─────
+ * Os cartões recortam a imagem (object-cover). Para nada importante ser cortado,
+ * exporte cada print neste tamanho (já em 2x, para telas nítidas):
+ *
+ *   1º projeto (cartão grande, tela larga) ..... 1600 x 880 px  (aprox. 16:9)  exibido ~760 x 416
+ *   2º projeto (cartão vertical, ex.: celular) . 1100 x 1250 px (aprox. 7:8)   exibido ~368 x 416
+ *   3º, 4º e 5º (cartões pequenos) ............. 1300 x 900 px  (aprox. 3:2)   exibido ~368 x 256
+ *   (a ordem se repete a cada 5 projetos)
+ *
+ * Dicas: assunto principal no CENTRO e ~10% de margem nas bordas (podem ser cortadas);
+ * formato .webp, qualidade 80-85, até ~200 KB; sempre com dados fictícios.
+ * Se o recorte pegar a parte errada, use `imagePosition` (ex.: "top", "left center").
+ */
 export type Project = {
   slug: string;
   number: string;
@@ -18,8 +32,11 @@ export type Project = {
   summary: string;
   image: string;
   imageAlt: string;
+  /** object-position do recorte da imagem (ex.: "top"). Padrão: centro. */
+  imagePosition?: string;
   origin: string;
-  status: string;
+  /** Opcional: só preencha se for um fato (ex.: "Finalizado", "No ar"). */
+  status?: string;
   sections: { title: string; body: string }[];
   features: string[];
   tech: string[];
@@ -57,7 +74,10 @@ export const PROJECTS: Project[] = [
     ],
     tech: ["Next.js"],
     links: [
-      { label: "Ver o código no GitHub", href: "https://github.com/Samuelsts/autovalue" },
+      {
+        label: "Ver o código no GitHub",
+        href: "https://github.com/Samuelsts/autovalue",
+      },
     ],
   },
   {
@@ -123,6 +143,48 @@ export const PROJECTS: Project[] = [
       { label: "Acessar o portal", href: "https://help.samlabs.com.br" },
       { label: "Ver os tutoriais por área", href: "/tutoriais" },
     ],
+  },
+  {
+    // [A PREENCHER] Só há uma frase sobre este projeto. Complete antes de indexar:
+    // o que ele rastreia (lojas/categorias), como avisa, tecnologias e se está em uso.
+    slug: "bot-de-promocoes",
+    number: "04",
+    title: "Bot de Promoções",
+    metaTitle: "Bot de Promoções no Telegram: rastreador de ofertas",
+    category: "Automação e bots",
+    summary: "Bot do Telegram que criei para rastrear promoções.",
+    image: "/projects/bot-telegram.webp",
+    imageAlt: "Ilustração de um bot de mensagens avisando sobre promoções",
+    origin: "Projeto próprio",
+    sections: [
+      {
+        title: "O que é",
+        body: "Um bot do Telegram que criei para rastrear promoções.",
+      },
+    ],
+    features: [],
+    tech: ["Telegram"],
+  },
+  {
+    // [A PREENCHER] Só há uma frase sobre este projeto. Complete antes de indexar:
+    // quais projetos são, para que servem, quem usa e (se puder) prints reais.
+    slug: "projetos-no-notion",
+    number: "05",
+    title: "Projetos no Notion",
+    metaTitle: "Projetos no Notion",
+    category: "Organização no Notion",
+    summary: "Projetos que criei no Notion.",
+    image: "/projects/notion.webp",
+    imageAlt: "Ilustração de páginas e bancos de dados organizados",
+    origin: "Projetos próprios",
+    sections: [
+      {
+        title: "O que é",
+        body: "Projetos que criei na plataforma Notion.",
+      },
+    ],
+    features: [],
+    tech: ["Notion"],
   },
 ];
 

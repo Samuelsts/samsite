@@ -11,7 +11,7 @@ const variants: Record<Variant, string> = {
     "border border-border bg-transparent text-text-primary hover:border-border-strong hover:bg-surface-alt",
   // Texto grafite: branco sobre #10B981 dá ~2,5:1 (reprova); grafite dá ~6,6:1.
   whatsapp:
-    "bg-brand-emerald text-brand-graphite shadow-btn-whatsapp hover:bg-brand-emerald/90",
+    "bg-[#E11D48] text-brand-white  shadow-btn-whatsapp hover:bg-[#BE123C]",
   // Pílula clara em fundo escuro (e escura em fundo claro): troca com o tema.
   inverse: "bg-text-primary text-surface hover:bg-text-primary/90",
 };

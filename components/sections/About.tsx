@@ -248,7 +248,7 @@ export function About() {
                   >
                     <CheckCircle2
                       size={18}
-                      className="mt-0.5 shrink-0 text-brand-emerald"
+                      className="mt-0.5 shrink-0 text-brand-rose"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
