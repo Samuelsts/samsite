@@ -43,7 +43,7 @@ export const LEGAL_LINKS = [
 export const SOCIAL_LINKS = [
   {
     label: "Instagram",
-    href: "https://instagram.com/samlabs.br",
+    href: "https://instagram.com/samlabsbr",
     icon: "/icons/social/instagram.svg",
   },
   {

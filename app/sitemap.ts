@@ -22,9 +22,9 @@ const PAGES: { path: string; lastModified: string; priority: number }[] = [
   { path: "/tutoriais", lastModified: "2026-12-14", priority: 0.8 },
   { path: "/sobre", lastModified: "2026-12-14", priority: 0.7 },
   { path: "/contato", lastModified: "2026-12-14", priority: 0.6 },
-  { path: "/privacidade", lastModified: "2026-12-14", priority: 0.3 },
-  { path: "/politica-de-cookies", lastModified: "2026-10-20", priority: 0.3 },
-  { path: "/termos-de-uso", lastModified: "2026-12-14", priority: 0.3 },
+  { path: "/privacidade", lastModified: "2026-10-20", priority: 0.3 },
+  { path: "/politica-de-cookies", lastModified: "2026-10-17", priority: 0.3 },
+  { path: "/termos-de-uso", lastModified: "2026-06-18", priority: 0.3 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
