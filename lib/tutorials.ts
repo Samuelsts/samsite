@@ -18,7 +18,7 @@ export type Tutorial = {
 
 export const tutorialUrl = (slug: string) => `${HELP_URL}/tutorial/${slug}`;
 
-// [A CONFIRMAR] ordem sugerida para configurar o sistema do zero.
+
 export const START_PATH: Tutorial[] = [
   { title: "Como acessar o sistema", slug: "como-acessar-o-sistema-web", minutes: 2, level: "Básico" },
   { title: "Como cadastrar usuários", slug: "como-cadastrar-usuarios-web", minutes: 3, level: "Básico" },

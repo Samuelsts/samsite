@@ -14,41 +14,40 @@ export const metadata: Metadata = {
   alternates: { canonical: "/servicos" },
 };
 
-/*
-  [A CONFIRMAR] Os textos descrevem o seu trabalho a partir do briefing. As listas
-  vêm das duas áreas que você definiu; as frases de apresentação foram propostas
-  pelo consultor: ajuste o que não refletir como você realmente trabalha.
-*/
 const SERVICES = [
   {
     number: "01",
     title: "Diagnóstico e simplificação de processos",
-    text: "Antes de criar qualquer ferramenta, entendo como o trabalho é feito hoje: onde há repetição, retrabalho e informação espalhada. O objetivo é simplificar o processo e só então decidir o que vale a pena automatizar.",
+    text: "Analiso como sua empresa trabalha para identificar tarefas desnecessárias, processos manuais e ferramentas que não entregam o valor esperado. Também avalio os sistemas e aplicativos que você já utiliza, identificando oportunidades de substituí-los por alternativas mais simples, gratuitas ou econômicas. O objetivo é reduzir custos, eliminar complicações e aproveitar melhor os recursos disponíveis.",
     includesLabel: "O que inclui",
     includes: [
-      "Identificação de tarefas repetitivas",
-      "Organização de processos e documentos",
-      "Melhorias em planilhas e ferramentas",
-      "Identificação de oportunidades de automação",
+      "Identificação de tarefas repetitivas e gargalos operacionais",
+      "Organização de processos, documentos e informações",
+      "Análise de planilhas, sistemas e ferramentas utilizadas",
+      "Identificação de ferramentas pagas subutilizadas",
+      "Recomendação de alternativas gratuitas ou mais econômicas",
+      "Identificação de oportunidades de automação e simplificação",
     ],
     whenLabel: "Quando faz sentido",
     when: [
-      "Você repete as mesmas tarefas toda semana ou todo mês.",
-      "A informação está espalhada entre planilhas, mensagens e papéis.",
-      "Relatórios e controles são montados à mão.",
+      "Você perde tempo com tarefas manuais que poderiam ser simplificadas.",
+      "Utiliza vários aplicativos, mas ainda enfrenta dificuldades para organizar o trabalho.",
+      "Paga por ferramentas que utiliza pouco ou que oferecem mais recursos do que realmente precisa.",
+      "Seus processos dependem de planilhas, controles manuais ou informações espalhadas.",
     ],
   },
   {
     number: "02",
     title: "Ferramentas e soluções digitais personalizadas",
-    text: "Depois de entender o processo, construo a solução mais simples que resolve o problema: de uma planilha melhor a um pequeno sistema, sempre pensada para a sua rotina.",
+    text: "Transformo necessidades do dia a dia em ferramentas práticas que facilitam o trabalho e reduzem tarefas manuais. Desenvolvo soluções sob medida, desde planilhas inteligentes até pequenos sistemas e aplicações, sempre considerando a realidade, o orçamento e a rotina de quem vai utilizá-las. A ideia não é criar sistemas complexos, mas entregar ferramentas úteis, simples de usar e que resolvam problemas reais.",
     includesLabel: "O que posso construir",
     includes: [
-      "Pequenas aplicações e sistemas",
-      "Automação de tarefas",
-      "Planilhas inteligentes",
-      "Geradores de relatórios",
-      "Portais, manuais e ambientes de treinamento",
+      "Pequenas aplicações e sistemas personalizados",
+      "Automação de tarefas e processos",
+      "Planilhas inteligentes e controles automatizados",
+      "Geradores de relatórios e documentos",
+      "Portais, manuais e ambientes de treinamento interno",
+      "Ferramentas para substituir controles manuais e processos repetitivos",
     ],
     examples: [
       {

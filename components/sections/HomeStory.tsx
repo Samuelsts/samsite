@@ -1,7 +1,7 @@
 import { ScrollStory } from "@/components/sections/ScrollStory";
 
 /*
-  [A CONFIRMAR] Frases do que você faz, derivadas das duas áreas do briefing:
+  Frases do que você faz, derivadas das duas áreas do briefing:
   - Diagnóstico e simplificação de processos (tarefas repetitivas, processos e
     documentos, planilhas e ferramentas, oportunidades de automação)
   - Ferramentas e soluções digitais personalizadas (sistemas, automação,

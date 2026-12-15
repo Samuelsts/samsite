@@ -12,12 +12,7 @@ import { whatsappUrl } from "@/lib/site";
 
 import "./how-i-work.css";
 
-/*
-  Seção única: "Como eu trabalho" + as duas áreas de atuação + convite ao diagnóstico.
-  [A CONFIRMAR] Os textos dos passos descrevem o PROCESSO e foram propostos pelo
-  consultor: ajuste para refletir como você realmente trabalha (ex.: o
-  "acompanhamento" do passo 3). As listas vêm das duas áreas do seu briefing.
-*/
+
 type Step = {
   number: string;
   title: string;

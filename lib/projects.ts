@@ -3,10 +3,6 @@
  * /projetos/[slug]. Só entra aqui o que é verdadeiro e você pode sustentar:
  * não invente clientes, números nem resultados.
  *
- * [A CONFIRMAR] antes de publicar:
- *  - as imagens em /public/projects usam dados fictícios (e não reais)?
- *  - o repositório do Auto Value no GitHub é público? (senão, apague o link)
- */
 /*
  * ───── TAMANHO IDEAL DAS IMAGENS DOS PROJETOS (pasta public/projects) ─────
  * Os cartões recortam a imagem (object-cover). Para nada importante ser cortado,
@@ -144,47 +140,81 @@ export const PROJECTS: Project[] = [
       { label: "Ver os tutoriais por área", href: "/tutoriais" },
     ],
   },
+
   {
-    // [A PREENCHER] Só há uma frase sobre este projeto. Complete antes de indexar:
-    // o que ele rastreia (lojas/categorias), como avisa, tecnologias e se está em uso.
     slug: "bot-de-promocoes",
     number: "04",
     title: "Bot de Promoções",
-    metaTitle: "Bot de Promoções no Telegram: rastreador de ofertas",
+    metaTitle:
+      "Bot de Promoções no Telegram: monitoramento inteligente de ofertas",
     category: "Automação e bots",
-    summary: "Bot do Telegram que criei para rastrear promoções.",
+    summary:
+      "Bot de monitoramento de promoções no Telegram que identifica produtos de interesse, analisa preços e links e envia alertas personalizados com base em critérios definidos.",
     image: "/projects/bot-telegram.webp",
-    imageAlt: "Ilustração de um bot de mensagens avisando sobre promoções",
-    origin: "Projeto próprio",
+    imageAlt: "Ilustração de um bot do Telegram enviando alertas de promoções",
+    origin: "Projeto próprio · uso pessoal",
+    status: "Finalizado e em uso",
     sections: [
       {
-        title: "O que é",
-        body: "Um bot do Telegram que criei para rastrear promoções.",
+        title: "O problema",
+        body: "Eu participava de vários grupos e canais de promoções no Telegram, mas acabava perdendo boas ofertas em meio ao grande volume de mensagens. Muitas vezes, quando encontrava um produto interessante, a promoção já havia terminado. Acompanhar manualmente todos esses grupos também consumia tempo e dificultava encontrar ofertas específicas.",
+      },
+      {
+        title: "A solução",
+        body: "Criei um bot que monitora automaticamente os grupos e canais de promoções dos quais participo. Configurei uma lista de produtos de interesse e faixas de preço para cada busca. O sistema identifica produtos mesmo com variações nos nomes, extrai os preços das mensagens e também analisa os links das ofertas. Quando encontra uma promoção que corresponde aos critérios definidos, envia um alerta diretamente para mim, permitindo acompanhar apenas as oportunidades relevantes.",
       },
     ],
-    features: [],
-    tech: ["Telegram"],
+    features: [
+      "Monitorar automaticamente grupos e canais do Telegram",
+      "Identificar produtos por nomes e variações",
+      "Extrair preços automaticamente das mensagens",
+      "Analisar links de produtos e ofertas",
+      "Definir produtos de interesse e faixas de preço",
+      "Receber alertas personalizados diretamente no Telegram",
+    ],
+    tech: ["Python", "Telegram"],
+    links: [
+      {
+        label: "Ver o código no GitHub",
+        href: "https://github.com/Samuelsts/telegram-offer-bot",
+      },
+    ],
   },
   {
-    // [A PREENCHER] Só há uma frase sobre este projeto. Complete antes de indexar:
-    // quais projetos são, para que servem, quem usa e (se puder) prints reais.
     slug: "projetos-no-notion",
     number: "05",
     title: "Projetos no Notion",
-    metaTitle: "Projetos no Notion",
-    category: "Organização no Notion",
-    summary: "Projetos que criei no Notion.",
+    metaTitle: "Projetos no Notion: ferramentas de organização e produtividade",
+    category: "Organização e produtividade",
+    summary:
+      "Coleção de ferramentas e sistemas de produtividade desenvolvidos no Notion para organizar estudos, planejar compras, definir prioridades e facilitar tarefas do dia a dia.",
     image: "/projects/notion.webp",
-    imageAlt: "Ilustração de páginas e bancos de dados organizados",
+    imageAlt: "Ilustração de páginas e bancos de dados organizados no Notion",
     origin: "Projetos próprios",
     sections: [
       {
-        title: "O que é",
-        body: "Projetos que criei na plataforma Notion.",
+        title: "A proposta",
+        body: "Ao utilizar o Notion no dia a dia, comecei a desenvolver ferramentas para resolver necessidades práticas de organização e produtividade. Em vez de utilizar a plataforma apenas para anotações, explorei seus bancos de dados, relações, fórmulas e visualizações para criar sistemas que facilitam diferentes atividades, desde a organização dos estudos até o planejamento de compras.",
+      },
+      {
+        title: "As soluções",
+        body: "Os projetos possuem finalidades diferentes, mas compartilham o mesmo objetivo: transformar informações e tarefas em sistemas simples de organizar e acompanhar. Entre eles estão ferramentas para ajudar estudantes a montar cronogramas de estudo e acompanhar seu planejamento, além do Buylog – Seu Diário de Compras Prioritárias, um sistema de planejamento de compras que permite organizar produtos por prioridade, acompanhar necessidades e tomar decisões de compra com mais consciência.",
       },
     ],
-    features: [],
+    features: [
+      "Organizar cronogramas e calendários de estudo",
+      "Planejar e acompanhar prioridades de compra",
+      "Criar listas e sistemas personalizados de organização",
+      "Estruturar informações utilizando bancos de dados",
+      "Automatizar cálculos e acompanhamentos com fórmulas",
+    ],
     tech: ["Notion"],
+    links: [
+      {
+        label: "Conhecer o Buylog no Notion",
+        href: "https://app.notion.com/profile/templates/form/published/e01be0f6-db72-4a0c-ad0d-9245a27b9ffc",
+      },
+    ],
   },
 ];
 

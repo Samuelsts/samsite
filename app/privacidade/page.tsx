@@ -1,8 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-
-import { Footer } from "@/components/layout/Footer";
-import { Container } from "@/components/ui/Container";
 
 import { LegalPage } from "@/components/layout/LegalPage";
 
