@@ -1,0 +1,33 @@
+/* Cabeçalho da seção de projetos e botão circular. (A entrada dos itens é o Reveal.) */
+
+@keyframes sam-tile-in {
+  from {
+    opacity: 0;
+    transform: translateY(3rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sam-reveal {
+      animation: sam-tile-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+/* Botão circular: o anel deslocado "acompanha" o hover */
+.sam-more__ring {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sam-more:hover .sam-more__ring,
+.sam-more:focus-visible .sam-more__ring {
+  transform: translate(0.6rem, 0.6rem);
+}

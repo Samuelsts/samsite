@@ -1,0 +1,266 @@
+/* ═══ Sequência de rolagem da página Sobre ═══
+   Padrão (sem suporte a animação por rolagem OU com "reduzir movimento"):
+   seção escura comum, com todo o texto visível e a faixa clara escondida.
+
+   Com suporte: a seção vira uma "cena" fixa (altura em --story-h, padrão 500vh). Ao rolar, as frases
+   aparecem uma a uma, somem, entra a frase final, e uma faixa clara sobe de baixo
+   e se expande até cobrir a tela (vira o fundo da seção seguinte).
+   100% da linha do tempo = rolagem enquanto a cena está fixa.
+   Linha do tempo: 4-42% frases | 46-54% lista some | 50-70% frase final |
+   62-84% faixa clara sobe e COBRE a tela | 86-96% logo aparece (já sobre fundo todo branco) | 96-100% pausa. */
+
+.sam-story {
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+.sam-story__stage {
+  position: relative;
+  padding: 9rem 1.5rem 6rem;
+  text-align: center;
+}
+
+.sam-story__eyebrow {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.sam-story__list {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.sam-story__item {
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.sam-story__finale {
+  margin: 3.5rem auto 0;
+  max-width: 40rem;
+  font-size: clamp(1.5rem, 3.6vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text-secondary);
+}
+
+.sam-story__accent {
+  color: var(--accent-text);
+}
+
+.sam-story__panel {
+  display: none;
+}
+
+.sam-story__hint {
+  display: none;
+}
+
+/* Pontinho que desce pela linha, indicando "role" */
+@keyframes sam-hint-dot {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(2.75rem);
+    opacity: 0;
+  }
+}
+
+@keyframes sam-story-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sam-story-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* Entra, fica um tempo e sai (uma animação só: evita conflito de fill-mode) */
+@keyframes sam-story-finale {
+  0% {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+
+  25% {
+    opacity: 1;
+    transform: none;
+  }
+
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-1.5rem);
+  }
+}
+
+@keyframes sam-story-panel {
+  from {
+    clip-path: inset(100% 12% 0 12% round 2rem);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0 round 0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sam-story {
+      height: var(--story-h, 500vh);
+      view-timeline-name: --story;
+      view-timeline-axis: block;
+    }
+
+    .sam-story__stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100dvh;
+      padding: 0;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Tudo na mesma célula: uma coisa substitui a outra no mesmo lugar */
+    .sam-story__stage > * {
+      grid-area: 1 / 1;
+    }
+
+    .sam-story__eyebrow,
+    .sam-story__list,
+    .sam-story__finale {
+      padding-inline: 1.5rem;
+    }
+
+    .sam-story__eyebrow {
+      align-self: start;
+      margin-top: 6rem;
+    }
+
+    .sam-story__list {
+      margin: 0;
+      animation: sam-story-out linear both;
+      animation-timeline: --story;
+      animation-range: contain 46% contain 54%;
+    }
+
+    .sam-story__item {
+      opacity: 0;
+      animation: sam-story-in linear both;
+      animation-timeline: --story;
+      animation-range: contain var(--s) contain var(--e);
+    }
+
+    .sam-story__finale {
+      margin: 0 auto;
+      opacity: 0;
+      animation: sam-story-finale linear both;
+      animation-timeline: --story;
+      animation-range: contain 50% contain 70%;
+    }
+
+    .sam-story__hint {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      align-self: end;
+      justify-self: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      animation: sam-story-out linear both;
+      animation-timeline: --story;
+      animation-range: contain 0% contain 4%;
+    }
+
+    .sam-story__hint i {
+      position: relative;
+      display: block;
+      width: 1px;
+      height: 2.75rem;
+      overflow: hidden;
+      background: var(--border-strong);
+    }
+
+    .sam-story__hint i::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1rem;
+      background: var(--accent-text);
+      animation: sam-hint-dot 1.8s ease-in-out infinite;
+    }
+
+    .sam-story__panel {
+      display: grid;
+      place-items: center; /* centraliza o logo DENTRO da faixa */
+      place-self: stretch; /* a faixa em si ocupa a cena inteira (sem isto ela encolhe ao conteúdo) */
+      position: relative;
+      z-index: 2;
+      background: var(--surface);
+      color: var(--text-primary);
+      clip-path: inset(100% 12% 0 12% round 2rem);
+      animation: sam-story-panel linear both;
+      animation-timeline: --story;
+      animation-range: contain 62% contain 84%;
+    }
+
+    .sam-story__panel-inner {
+      display: grid;
+      justify-items: center;
+      gap: 1.25rem;
+      padding: 0 1.5rem;
+      text-align: center;
+      opacity: 0;
+      animation: sam-story-in linear both;
+      animation-timeline: --story;
+      animation-range: contain 86% contain 96%;
+    }
+
+    .sam-story__panel-inner p {
+      margin: 0;
+      max-width: 28rem;
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+    }
+  }
+}
