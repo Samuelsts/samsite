@@ -4,7 +4,7 @@ Documento para quem for **continuar o trabalho** (uma pessoa ou outra IA): onde 
 
 > **Mantenha este arquivo atualizado.** Ao fim de cada sessão de trabalho, atualize "Onde paramos" e acrescente uma linha ao "Histórico". Não coloque dados pessoais (CPF, endereço, telefone, contas bancárias) nem segredos aqui.
 
-Última atualização: 14/12/2026
+Última atualização: 15/12/2026
 
 ## 1. Resumo
 
@@ -17,7 +17,7 @@ Documento para quem for **continuar o trabalho** (uma pessoa ou outra IA): onde 
 
 | Item | Situação |
 | --- | --- |
-| Redesign v2 (12 páginas novas, tokens de cor, hero e cenas de rolagem animadas) | Feito, incorporado à `main` |
+| Redesign v2 (12 páginas novas, tokens de cor, hero e cenas de rolagem animadas) | Feito: PR #1 incorporado à `main` em 15/12/2026; produção conferida (14 páginas respondem 200) |
 | Remoção dos componentes do site antigo sem uso (`Services`, `About`, `Projects`, `ProjectCard` etc.) | Feito |
 | Páginas `bot-de-promocoes` e `projetos-no-notion` completas, indexáveis e no sitemap | Feito |
 | Sitemap com 14 URLs e data fixa por página | Feito |
@@ -25,7 +25,7 @@ Documento para quem for **continuar o trabalho** (uma pessoa ou outra IA): onde 
 | Banner de consentimento: Google Analytics só carrega após aceite, Recusar e Aceitar com o mesmo peso | Feito |
 | Link "Preferências de cookies" no rodapé | Feito |
 | Verificação do AdSense: `public/ads.txt` e meta tag `google-adsense-account` | Feito. `ads.txt` responde 200 no `www`; o domínio raiz redireciona preservando o caminho. O painel (12/11) ainda mostrava "Não encontrado": aguardar o novo rastreamento do Google |
-| Regra de redirecionamento do raiz (`apex-para-www`) | Usa 308. **Trocar para 301** (a confirmar se já foi feito) |
+| Regra de redirecionamento do raiz (`apex-para-www`) | Feito: usa 301 e preserva o caminho |
 | Cloudflare Web Analytics | Desligado (deve continuar assim) |
 | Textos de `/servicos`, `HowIWork`, `HomeStory`, `lib/projects.ts` e `lib/tutorials.ts` | Marcadores de pendência removidos, mas **sem revisão final do mantenedor** (pendente) |
 | Search Console: enviar o sitemap novo e conferir a propriedade de domínio | **Pendente** |
@@ -38,8 +38,8 @@ Documento para quem for **continuar o trabalho** (uma pessoa ou outra IA): onde 
 
 ### 3.1 Ordem sugerida
 
-1. **Conferir a produção** depois do merge (comandos da seção 9). Se as imagens dos projetos aparecerem antigas, limpe o cache da Cloudflare (três imagens foram substituídas mantendo o mesmo nome).
-2. **Trocar o código da regra `apex-para-www` de 308 para 301** (Cloudflare, domínio, Regras, Regras de redirecionamento) e conferir com `curl -sIL https://samlabs.com.br/ads.txt | grep -iE "^HTTP|location"`.
+1. **Limpar o cache das três imagens** substituídas mantendo o mesmo nome (`/projects/appscript.webp`, `/projects/autovalue.webp` e `/projects/tutorial.webp`), na Cloudflare (Caching, Purge Cache), se ainda aparecerem as antigas.
+2. **Apagar os registros TXT `_vercel`** do DNS, se ainda existirem (o projeto `samsite` já foi removido da Vercel).
 3. **Search Console:** enviar `https://www.samlabs.com.br/sitemap.xml` e acompanhar a indexação das páginas novas.
 4. **Revisar o texto final** de `/servicos`, `/sobre`, `HowIWork`, `HomeStory`, `lib/projects.ts` e `lib/tutorials.ts`. É o conteúdo que o AdSense avalia e deve descrever apenas o que o mantenedor realmente faz.
 5. **Aguardar a indexação** (o AdSense pode levar dias para refletir mudanças, e mais em sites com pouco tráfego) e então pedir nova análise em AdSense, Sites. Se vier "Requer atenção", copie o motivo exato de "Detalhes do status" e corrija só o que ele aponta.
@@ -59,7 +59,6 @@ Nada muda aqui: `ads.txt` e meta tag continuam, e os anúncios ficam só no `hel
 - Controlador na Política de Privacidade: se houver CNPJ ou MEI, trocar para a empresa.
 - Alinhar versões: `@next/third-parties` em `^16.3.4` com `next` em `16.2.6` (baixo risco; a confirmar se ainda é assim).
 - Contraste do botão de destaque: `#E11D48` com texto branco dá 4,7:1 (passa por pouco).
-- Verificar se o repositório do projeto "Bot de Promoções" (linkado na página do projeto) é público e não contém tokens ou sessão do Telegram.
 
 ## 4. Decisões tomadas e por quê
 
@@ -135,7 +134,7 @@ Nada muda aqui: `ads.txt` e meta tag continuam, e os anúncios ficam só no `hel
 
 Ao criar um e-mail profissional em `@samlabs.com.br`, **MX, SPF e DMARC precisam ser alterados**, e a Política de Privacidade atualizada.
 
-**Regra de redirecionamento `apex-para-www`:** padrão `https://samlabs.com.br/*`, destino `https://www.samlabs.com.br/${1}`, preservando a string de consulta. Hoje com código 308; a intenção é usar 301.
+**Regra de redirecionamento `apex-para-www`:** padrão `https://samlabs.com.br/*`, destino `https://www.samlabs.com.br/${1}`, preservando a string de consulta. Usa o código 301.
 
 ## 8. Armadilhas conhecidas
 
@@ -190,7 +189,8 @@ Teste do banner em janela anônima: Network com filtro `collect` **vazio** antes
 - Migração para export estático e `public/_headers` na Cloudflare Pages.
 - Referência ao Cloudflare Web Analytics removida da Política de Privacidade.
 - 12/11/2026: AdSense retorna "Conteúdo de baixo valor" para o domínio raiz.
-- Dez/2026: redesign v2 em branch (12 páginas novas, tokens de cor, hero e cenas animadas, páginas de projeto); componentes antigos removidos; sitemap com 14 URLs; documentação atualizada; merge na `main` e deploy.
+- Dez/2026: redesign v2 em branch (12 páginas novas, tokens de cor, hero e cenas animadas, páginas de projeto); componentes antigos removidos; sitemap com 14 URLs; documentação atualizada.
+- 15/12/2026: merge do PR #1 na `main` e deploy de produção na Cloudflare Pages conferido (14 páginas respondem 200, `ads.txt` correto, domínio raiz redirecionando em 301); projeto `samsite` removido da Vercel.
 
 ## 12. Prompt para retomar o trabalho com uma IA
 
