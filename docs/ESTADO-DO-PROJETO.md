@@ -132,7 +132,6 @@ Nada muda aqui: `ads.txt` e meta tag continuam, e os anúncios ficam só no `hel
 | `samlabs.com.br` | MX | `.` (null MX) | O domínio **não recebe e-mail** |
 | `samlabs.com.br` | TXT | SPF `v=spf1 -all` | O domínio **não envia e-mail** |
 | `_dmarc` | TXT | `p=reject` | Idem |
-| `_vercel` (2 registros) | TXT | verificação antiga da Vercel | Sobra da migração; pode ser apagada quando não houver mais projeto na Vercel |
 
 Ao criar um e-mail profissional em `@samlabs.com.br`, **MX, SPF e DMARC precisam ser alterados**, e a Política de Privacidade atualizada.
 
