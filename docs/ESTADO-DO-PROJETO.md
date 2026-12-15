@@ -15,35 +15,36 @@ Documento para quem for **continuar o trabalho** (uma pessoa ou outra IA): onde 
 
 ## 2. Onde paramos
 
-| Item | Situação |
-| --- | --- |
-| Redesign v2 (12 páginas novas, tokens de cor, hero e cenas de rolagem animadas) | Feito: PR #1 incorporado à `main` em 15/12/2026; produção conferida (14 páginas respondem 200) |
-| Remoção dos componentes do site antigo sem uso (`Services`, `About`, `Projects`, `ProjectCard` etc.) | Feito |
-| Páginas `bot-de-promocoes` e `projetos-no-notion` completas, indexáveis e no sitemap | Feito |
-| Sitemap com 14 URLs e data fixa por página | Feito |
-| Export estático na Cloudflare Pages, headers em `public/_headers` | Feito |
-| Banner de consentimento: Google Analytics só carrega após aceite, Recusar e Aceitar com o mesmo peso | Feito |
-| Link "Preferências de cookies" no rodapé | Feito |
-| Verificação do AdSense: `public/ads.txt` e meta tag `google-adsense-account` | Feito. `ads.txt` responde 200 no `www`; o domínio raiz redireciona preservando o caminho. O painel (12/11) ainda mostrava "Não encontrado": aguardar o novo rastreamento do Google |
-| Regra de redirecionamento do raiz (`apex-para-www`) | Feito: usa 301 e preserva o caminho |
-| Cloudflare Web Analytics | Desligado (deve continuar assim) |
-| Textos de `/servicos`, `HowIWork`, `HomeStory`, `lib/projects.ts` e `lib/tutorials.ts` | Marcadores de pendência removidos, mas **sem revisão final do mantenedor** (pendente) |
-| Search Console: enviar o sitemap novo e conferir a propriedade de domínio | **Pendente** |
-| Novo pedido de análise ao AdSense | **Pendente**, depois da reindexação |
-| Cadastro de pagamento e vínculo do site no AdSense (aviso amarelo do painel) | **Pendente**. É cadastro de recebimento, não motivo da reprovação |
-| Fase do `help.samlabs.com.br` (conteúdo, banner, código do AdSense) | **Pendente** |
-| Dívidas técnicas (seção 3.3) | **Pendente**, baixa prioridade |
+| Item                                                                                                 | Situação                                                                                                                                                                           |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Redesign v2 (12 páginas novas, tokens de cor, hero e cenas de rolagem animadas)                      | Feito: PR #1 incorporado à `main` em 15/12/2026; produção conferida (14 páginas respondem 200)                                                                                     |
+| Remoção dos componentes do site antigo sem uso (`Services`, `About`, `Projects`, `ProjectCard` etc.) | Feito                                                                                                                                                                              |
+| Páginas `bot-de-promocoes` e `projetos-no-notion` completas, indexáveis e no sitemap                 | Feito                                                                                                                                                                              |
+| Sitemap com 14 URLs e data fixa por página                                                           | Feito                                                                                                                                                                              |
+| Export estático na Cloudflare Pages, headers em `public/_headers`                                    | Feito                                                                                                                                                                              |
+| Banner de consentimento: Google Analytics só carrega após aceite, Recusar e Aceitar com o mesmo peso | Feito                                                                                                                                                                              |
+| Link "Preferências de cookies" no rodapé                                                             | Feito                                                                                                                                                                              |
+| Verificação do AdSense: `public/ads.txt` e meta tag `google-adsense-account`                         | Feito. `ads.txt` responde 200 no `www`; o domínio raiz redireciona preservando o caminho. O painel (12/11) ainda mostrava "Não encontrado": aguardar o novo rastreamento do Google |
+| Regra de redirecionamento do raiz (`apex-para-www`)                                                  | Feito: usa 301 e preserva o caminho                                                                                                                                                |
+| Cloudflare Web Analytics                                                                             | Desligado (deve continuar assim)                                                                                                                                                   |
+| Imagens dos projetos trocadas mantendo o nome (cache)                                                | Conferido em 15/12/2026: as imagens novas aparecem em produção                                                                                                                     |
+| Registros TXT `_vercel` do DNS                                                                       | Apagados (o projeto `samsite` já saiu da Vercel)                                                                                                                                   |
+| Textos de `/servicos`, `HowIWork`, `HomeStory`, `lib/projects.ts` e `lib/tutorials.ts`               | Marcadores de pendência removidos, mas **sem revisão final do mantenedor** (pendente)                                                                                              |
+| Search Console: propriedade de domínio `samlabs.com.br`                                              | Feito: verificada em 15/12/2026 por registro TXT no DNS (**não apagar**)                                                                                                           |
+| Search Console: enviar o sitemap e pedir indexação da home, `/servicos`, `/sobre` e `/projetos`      | **Em andamento**                                                                                                                                                                   |
+| Novo pedido de análise ao AdSense                                                                    | **Pendente**, depois da reindexação                                                                                                                                                |
+| Cadastro de pagamento e vínculo do site no AdSense (aviso amarelo do painel)                         | **Pendente**. É cadastro de recebimento, não motivo da reprovação                                                                                                                  |
+| Fase do `help.samlabs.com.br` (conteúdo, banner, código do AdSense)                                  | **Pendente**                                                                                                                                                                       |
+| Dívidas técnicas (seção 3.3)                                                                         | **Pendente**, baixa prioridade                                                                                                                                                     |
 
 ## 3. Próximos passos
 
 ### 3.1 Ordem sugerida
 
-1. **Limpar o cache das três imagens** substituídas mantendo o mesmo nome (`/projects/appscript.webp`, `/projects/autovalue.webp` e `/projects/tutorial.webp`), na Cloudflare (Caching, Purge Cache), se ainda aparecerem as antigas.
-2. **Apagar os registros TXT `_vercel`** do DNS, se ainda existirem (o projeto `samsite` já foi removido da Vercel).
-3. **Search Console:** enviar `https://www.samlabs.com.br/sitemap.xml` e acompanhar a indexação das páginas novas.
-4. **Revisar o texto final** de `/servicos`, `/sobre`, `HowIWork`, `HomeStory`, `lib/projects.ts` e `lib/tutorials.ts`. É o conteúdo que o AdSense avalia e deve descrever apenas o que o mantenedor realmente faz.
-5. **Aguardar a indexação** (o AdSense pode levar dias para refletir mudanças, e mais em sites com pouco tráfego) e então pedir nova análise em AdSense, Sites. Se vier "Requer atenção", copie o motivo exato de "Detalhes do status" e corrija só o que ele aponta.
-6. **Fase do `help.`:** revisar se as páginas de tutorial têm texto próprio suficiente (e não só vídeo), conferir banner de consentimento, `ads.txt` e código do AdSense, e atualizar o `docs/ESTADO-DO-PROJETO.md` daquele repositório.
+1. **Search Console** (a propriedade de domínio já está verificada): em Sitemaps, enviar `https://www.samlabs.com.br/sitemap.xml`; em Inspeção de URL, pedir a indexação de `https://www.samlabs.com.br/`, `/servicos`, `/sobre` e `/projetos` (sempre com `www`); e acompanhar em Indexação, Páginas.
+2. **Revisar o texto final** de `/servicos`, `/sobre`, `HowIWork`, `HomeStory`, `lib/projects.ts` e `lib/tutorials.ts`. É o conteúdo que o AdSense avalia e deve descrever apenas o que o mantenedor realmente faz.
+3. **Aguardar a indexação** (o AdSense pode levar dias para refletir mudanças, e mais em sites com pouco tráfego) e então pedir nova análise em AdSense, Sites. Se vier "Requer atenção", copie o motivo exato de "Detalhes do status" e corrija só o que ele aponta.
+4. **Fase do `help.`:** revisar se as páginas de tutorial têm texto próprio suficiente (e não só vídeo), conferir banner de consentimento, `ads.txt` e código do AdSense, e atualizar o `docs/ESTADO-DO-PROJETO.md` daquele repositório.
 
 ### 3.2 Depois da aprovação do AdSense
 
@@ -91,31 +92,33 @@ Nada muda aqui: `ads.txt` e meta tag continuam, e os anúncios ficam só no `hel
 - Não usar `new Date()` no sitemap.
 - Não usar a Vercel Hobby para este site.
 - Cloudflare Web Analytics deve permanecer desligado.
+- **Não apagar o registro TXT `google-site-verification` do DNS.** Ele mantém a verificação da propriedade no Search Console e parece uma "sobra", mas não é.
 
 ## 6. Mapa de arquivos importantes
 
-| Arquivo | Para que serve |
-| --- | --- |
-| `app/layout.tsx` | Metadados padrão, fonte, meta tag do AdSense, banner de consentimento |
-| `app/sitemap.ts`, `app/robots.ts` | SEO (sitemap com data fixa por página) |
-| `app/<rota>/page.tsx` | Cada página; o `metadata` dela define título, descrição e canonical |
-| `lib/site.ts` | Nome, WhatsApp, e-mail, menu, links legais e redes |
-| `lib/projects.ts` | Projetos (fonte única da home, de `/projetos` e de `/projetos/<slug>`) |
-| `lib/tutorials.ts` | Tutoriais do `help.` exibidos em `/tutoriais` |
-| `components/sections/*.tsx` | Seções da home e das páginas internas |
-| `components/layout/*.tsx` | Header, Footer, gabaritos de página (`PageShell`, `PageHeader`, `PageContent`, `LegalPage`) |
-| `components/legal/CookieBanner.tsx` | Banner de consentimento e carregamento do Google Analytics |
-| `lib/consent.ts` | Leitura e gravação da escolha (`sam_consent`) |
-| `components/ui/Button.tsx` | Botões (variantes `primary`, `ghost`, `whatsapp`, `inverse`) |
-| `app/globals.css` | Tokens de cor, escopos de superfície, animações do hero |
-| `public/_headers` | CSP, HSTS e demais headers |
-| `public/ads.txt` | Verificação do AdSense |
-| `AGENTS.md` | Regra do template do Next 16: esta versão tem mudanças de APIs e convenções, e o assistente deve **ler o guia relevante em `node_modules/next/dist/docs/` antes de escrever código** e respeitar avisos de depreciação |
-| `CLAUDE.md` | Só importa o `AGENTS.md` (`@AGENTS.md`) |
+| Arquivo                             | Para que serve                                                                                                                                                                                                         |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `app/layout.tsx`                    | Metadados padrão, fonte, meta tag do AdSense, banner de consentimento                                                                                                                                                  |
+| `app/sitemap.ts`, `app/robots.ts`   | SEO (sitemap com data fixa por página)                                                                                                                                                                                 |
+| `app/<rota>/page.tsx`               | Cada página; o `metadata` dela define título, descrição e canonical                                                                                                                                                    |
+| `lib/site.ts`                       | Nome, WhatsApp, e-mail, menu, links legais e redes                                                                                                                                                                     |
+| `lib/projects.ts`                   | Projetos (fonte única da home, de `/projetos` e de `/projetos/<slug>`)                                                                                                                                                 |
+| `lib/tutorials.ts`                  | Tutoriais do `help.` exibidos em `/tutoriais`                                                                                                                                                                          |
+| `components/sections/*.tsx`         | Seções da home e das páginas internas                                                                                                                                                                                  |
+| `components/layout/*.tsx`           | Header, Footer, gabaritos de página (`PageShell`, `PageHeader`, `PageContent`, `LegalPage`)                                                                                                                            |
+| `components/legal/CookieBanner.tsx` | Banner de consentimento e carregamento do Google Analytics                                                                                                                                                             |
+| `lib/consent.ts`                    | Leitura e gravação da escolha (`sam_consent`)                                                                                                                                                                          |
+| `components/ui/Button.tsx`          | Botões (variantes `primary`, `ghost`, `whatsapp`, `inverse`)                                                                                                                                                           |
+| `app/globals.css`                   | Tokens de cor, escopos de superfície, animações do hero                                                                                                                                                                |
+| `public/_headers`                   | CSP, HSTS e demais headers                                                                                                                                                                                             |
+| `public/ads.txt`                    | Verificação do AdSense                                                                                                                                                                                                 |
+| `AGENTS.md`                         | Regra do template do Next 16: esta versão tem mudanças de APIs e convenções, e o assistente deve **ler o guia relevante em `node_modules/next/dist/docs/` antes de escrever código** e respeitar avisos de depreciação |
+| `CLAUDE.md`                         | Só importa o `AGENTS.md` (`@AGENTS.md`)                                                                                                                                                                                |
 
 ## 7. Infraestrutura (Cloudflare)
 
 **Cloudflare Pages, projeto `samsite`** (repositório `Samuelsts/samsite`)
+
 - Branch de produção: `main`. Implantações automáticas habilitadas.
 - Branches que não são de produção geram **deploy de preview** (todas). Fluxo recomendado: branch, preview, Pull Request, merge.
 - Build: `npm run build`, saída `out`, versão 3 do sistema de build.
@@ -123,14 +126,15 @@ Nada muda aqui: `ads.txt` e meta tag continuam, e os anúncios ficam só no `hel
 
 **DNS de `samlabs.com.br`**
 
-| Nome | Tipo | Para onde | Observação |
-| --- | --- | --- | --- |
-| `samlabs.com.br` | A | endereço de documentação, com proxy | Só existe para a regra de redirecionamento para o `www` |
-| `www` | CNAME | `samsite-5rx.pages.dev` | Este site |
-| `help` | CNAME | `helpsam.pages.dev` | Site de tutoriais |
-| `samlabs.com.br` | MX | `.` (null MX) | O domínio **não recebe e-mail** |
-| `samlabs.com.br` | TXT | SPF `v=spf1 -all` | O domínio **não envia e-mail** |
-| `_dmarc` | TXT | `p=reject` | Idem |
+| Nome             | Tipo  | Para onde                           | Observação                                                                                              |
+| ---------------- | ----- | ----------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `samlabs.com.br` | A     | endereço de documentação, com proxy | Só existe para a regra de redirecionamento para o `www`                                                 |
+| `www`            | CNAME | `samsite-5rx.pages.dev`             | Este site                                                                                               |
+| `help`           | CNAME | `helpsam.pages.dev`                 | Site de tutoriais                                                                                       |
+| `samlabs.com.br` | MX    | `.` (null MX)                       | O domínio **não recebe e-mail**                                                                         |
+| `samlabs.com.br` | TXT   | SPF `v=spf1 -all`                   | O domínio **não envia e-mail**                                                                          |
+| `_dmarc`         | TXT   | `p=reject`                          | Idem                                                                                                    |
+| `samlabs.com.br` | TXT   | `google-site-verification=...`      | **Não apagar:** mantém a verificação da propriedade de domínio no Search Console (criado em 15/12/2026) |
 
 Ao criar um e-mail profissional em `@samlabs.com.br`, **MX, SPF e DMARC precisam ser alterados**, e a Política de Privacidade atualizada.
 
@@ -174,6 +178,9 @@ curl -sIL https://samlabs.com.br/ads.txt | grep -iE "^HTTP|location"
 curl -s https://www.samlabs.com.br | grep -o 'google-adsense-account[^>]*' | head -1
 curl -s https://www.samlabs.com.br/ | grep -c cloudflareinsights        # esperado: 0
 curl -s https://www.samlabs.com.br/projetos/bot-de-promocoes | grep -o noindex | head -1   # esperado: nada
+
+# DNS: a verificação do Search Console precisa continuar presente
+dig +short TXT samlabs.com.br      # deve listar google-site-verification=... e o SPF
 ```
 
 Teste do banner em janela anônima: Network com filtro `collect` **vazio** antes da escolha; sem cookies `_ga` antes do aceite; depois de Aceitar aparecem a requisição `collect` e os cookies; depois de Recusar pelo rodapé, a página recarrega e os `_ga` somem.
@@ -191,6 +198,7 @@ Teste do banner em janela anônima: Network com filtro `collect` **vazio** antes
 - 12/11/2026: AdSense retorna "Conteúdo de baixo valor" para o domínio raiz.
 - Dez/2026: redesign v2 em branch (12 páginas novas, tokens de cor, hero e cenas animadas, páginas de projeto); componentes antigos removidos; sitemap com 14 URLs; documentação atualizada.
 - 15/12/2026: merge do PR #1 na `main` e deploy de produção na Cloudflare Pages conferido (14 páginas respondem 200, `ads.txt` correto, domínio raiz redirecionando em 301); projeto `samsite` removido da Vercel.
+- 15/12/2026: propriedade de domínio verificada no Search Console (registro TXT no DNS); imagens novas conferidas em produção; registros TXT `_vercel` apagados do DNS.
 
 ## 12. Prompt para retomar o trabalho com uma IA
 
